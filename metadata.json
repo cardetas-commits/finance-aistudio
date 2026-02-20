@@ -1,0 +1,5 @@
+{
+  "name": "FinanceAI - Smart Bank Statement Analyzer",
+  "description": "An intelligent financial assistant that processes bank statements (PDF/CSV), categorizes transactions automatically using Gemini AI, and provides a conversational interface for financial insights.",
+  "requestFramePermissions": []
+}
