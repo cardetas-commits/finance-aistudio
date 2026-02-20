@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { XIcon, PlusIcon, TrashIcon } from './Icons';
+import { XIcon, PlusIcon, TrashIcon, ChevronUpIcon, ChevronDownIcon } from './Icons';
 
 interface CategoryManagerProps {
   isOpen: boolean;
@@ -8,6 +8,7 @@ interface CategoryManagerProps {
   incomeCategories: string[];
   onAddCategory: (type: 'INCOME' | 'EXPENSE', name: string) => void;
   onDeleteCategory: (type: 'INCOME' | 'EXPENSE', name: string) => void;
+  onMoveCategory?: (type: 'INCOME' | 'EXPENSE', category: string, direction: 'UP' | 'DOWN') => void;
   initialTab?: 'EXPENSE' | 'INCOME';
 }
 
@@ -18,6 +19,7 @@ const CategoryManager: React.FC<CategoryManagerProps> = ({
   incomeCategories,
   onAddCategory,
   onDeleteCategory,
+  onMoveCategory,
   initialTab = 'EXPENSE'
 }) => {
   const [activeTab, setActiveTab] = useState<'EXPENSE' | 'INCOME'>(initialTab);
@@ -78,22 +80,44 @@ const CategoryManager: React.FC<CategoryManagerProps> = ({
 
         <div className="p-4 h-80 overflow-y-auto bg-gray-50 dark:bg-slate-900/50">
           <div className="space-y-2">
-            {categories.map((cat) => (
+            {categories.map((cat, index) => (
               <div 
                 key={cat} 
                 className="flex justify-between items-center p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-100 dark:border-slate-700 group"
               >
                 <span className="text-sm dark:text-gray-200">{cat}</span>
-                <button
-                  onClick={() => {
-                    if (window.confirm(`Tem a certeza que deseja apagar a categoria "${cat}"?`)) {
-                      onDeleteCategory(activeTab, cat);
-                    }
-                  }}
-                  className="text-gray-300 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all p-1"
-                >
-                  <TrashIcon />
-                </button>
+                <div className="flex items-center gap-1">
+                  {onMoveCategory && (
+                    <div className="flex flex-col mr-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <button
+                        onClick={() => onMoveCategory(activeTab, cat, 'UP')}
+                        disabled={index === 0}
+                        className="p-0.5 text-gray-400 hover:text-primary disabled:opacity-30 disabled:hover:text-gray-400"
+                        title="Mover para cima"
+                      >
+                        <ChevronUpIcon />
+                      </button>
+                      <button
+                        onClick={() => onMoveCategory(activeTab, cat, 'DOWN')}
+                        disabled={index === categories.length - 1}
+                        className="p-0.5 text-gray-400 hover:text-primary disabled:opacity-30 disabled:hover:text-gray-400"
+                        title="Mover para baixo"
+                      >
+                        <ChevronDownIcon />
+                      </button>
+                    </div>
+                  )}
+                  <button
+                    onClick={() => {
+                      if (window.confirm(`Tem a certeza que deseja apagar a categoria "${cat}"?`)) {
+                        onDeleteCategory(activeTab, cat);
+                      }
+                    }}
+                    className="text-gray-300 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all p-1"
+                  >
+                    <TrashIcon />
+                  </button>
+                </div>
               </div>
             ))}
             {categories.length === 0 && (

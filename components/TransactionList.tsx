@@ -10,6 +10,7 @@ interface TransactionListProps {
   onDelete: (id: string) => void;
   onAddCategory: (type: 'INCOME' | 'EXPENSE', newCategory: string) => void;
   onDeleteCategory: (type: 'INCOME' | 'EXPENSE', category: string) => void;
+  onMoveCategory: (type: 'INCOME' | 'EXPENSE', category: string, direction: 'UP' | 'DOWN') => void;
   expenseCategories: string[];
   incomeCategories: string[];
 }
@@ -20,6 +21,7 @@ const TransactionList: React.FC<TransactionListProps> = ({
   onDelete, 
   onAddCategory,
   onDeleteCategory,
+  onMoveCategory,
   expenseCategories,
   incomeCategories 
 }) => {
@@ -80,6 +82,7 @@ const TransactionList: React.FC<TransactionListProps> = ({
         incomeCategories={incomeCategories}
         onAddCategory={onAddCategory}
         onDeleteCategory={onDeleteCategory}
+        onMoveCategory={onMoveCategory}
         initialTab={managerInitialTab}
       />
 

@@ -80,6 +80,22 @@ const App: React.FC = () => {
     }
   }, []);
 
+  const handleMoveCategory = useCallback((type: 'INCOME' | 'EXPENSE', category: string, direction: 'UP' | 'DOWN') => {
+    const setter = type === 'INCOME' ? setIncomeCategories : setExpenseCategories;
+    setter(prev => {
+      const index = prev.indexOf(category);
+      if (index === -1) return prev;
+      
+      const newCategories = [...prev];
+      if (direction === 'UP' && index > 0) {
+        [newCategories[index], newCategories[index - 1]] = [newCategories[index - 1], newCategories[index]];
+      } else if (direction === 'DOWN' && index < newCategories.length - 1) {
+        [newCategories[index], newCategories[index + 1]] = [newCategories[index + 1], newCategories[index]];
+      }
+      return newCategories;
+    });
+  }, []);
+
   return (
     <div className={`min-h-screen flex flex-col md:flex-row transition-colors duration-300 ${isDarkMode ? 'dark' : ''}`}>
       
@@ -182,6 +198,7 @@ const App: React.FC = () => {
                 onDelete={deleteTransaction}
                 onAddCategory={handleAddCategory}
                 onDeleteCategory={handleDeleteCategory}
+                onMoveCategory={handleMoveCategory}
                 expenseCategories={expenseCategories}
                 incomeCategories={incomeCategories}
              />
